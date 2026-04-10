@@ -1,0 +1,231 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>DeepTrace AI | Forensic Grade Image Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#809bff",
+                    "primary-fixed-dim": "#6c8cff",
+                    "surface-tint": "#94aaff",
+                    "on-background": "#ffffff",
+                    "secondary-fixed-dim": "#e2b1ff",
+                    "error": "#ff6e84",
+                    "primary-dim": "#3367ff",
+                    "tertiary-dim": "#00d4ec",
+                    "on-secondary-fixed": "#540081",
+                    "outline": "#757575",
+                    "on-error": "#490013",
+                    "error-container": "#a70138",
+                    "secondary": "#cb7bff",
+                    "tertiary-fixed-dim": "#00d4ec",
+                    "inverse-surface": "#f9f9f9",
+                    "inverse-primary": "#004eea",
+                    "surface-container-low": "#131313",
+                    "inverse-on-surface": "#555555",
+                    "on-secondary-fixed-variant": "#7e00be",
+                    "secondary-dim": "#ae25ff",
+                    "on-secondary-container": "#fff5fe",
+                    "on-primary": "#00257b",
+                    "surface-container-high": "#1f1f1f",
+                    "surface-variant": "#262626",
+                    "tertiary-fixed": "#00e3fd",
+                    "on-tertiary-fixed-variant": "#005762",
+                    "on-tertiary": "#005762",
+                    "on-surface-variant": "#ababab",
+                    "on-surface": "#ffffff",
+                    "on-tertiary-container": "#004d57",
+                    "surface-dim": "#0e0e0e",
+                    "primary-fixed": "#809bff",
+                    "outline-variant": "#484848",
+                    "on-primary-fixed-variant": "#002376",
+                    "surface-bright": "#2c2c2c",
+                    "surface-container": "#191919",
+                    "on-primary-fixed": "#000000",
+                    "surface-container-lowest": "#000000",
+                    "on-tertiary-fixed": "#003840",
+                    "on-error-container": "#ffb2b9",
+                    "error-dim": "#d73357",
+                    "background": "#0e0e0e",
+                    "surface": "#0e0e0e",
+                    "tertiary-container": "#00e3fd",
+                    "secondary-container": "#9200dc",
+                    "on-secondary": "#360055",
+                    "secondary-fixed": "#eac4ff",
+                    "on-primary-container": "#001b61",
+                    "surface-container-highest": "#262626",
+                    "tertiary": "#81ecff",
+                    "primary": "#94aaff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .headline-font { font-family: 'Space Grotesk', sans-serif; }
+        .grid-pattern {
+            background-image: radial-gradient(circle, #3367ff 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.05;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-10 py-4 bg-[#0e0e0e]/40 backdrop-blur-xl shadow-[0px_10px_30px_rgba(51,103,255,0.08)]">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#94aaff] to-[#cb7bff] headline-font" style="">TruSnap</span>
+<div class="hidden md:flex gap-6">
+<a class="text-[#ababab] hover:text-[#81ecff] transition-colors duration-400 Inter label-md uppercase tracking-widest text-xs" href="#" style="">Dashboard</a>
+<a class="text-[#ababab] hover:text-[#81ecff] transition-colors duration-400 Inter label-md uppercase tracking-widest text-xs" href="#" style="">History</a>
+<a class="text-[#ababab] hover:text-[#81ecff] transition-colors duration-400 Inter label-md uppercase tracking-widest text-xs" href="#" style="">Methodology</a>
+<a class="text-[#ababab] hover:text-[#81ecff] transition-colors duration-400 Inter label-md uppercase tracking-widest text-xs" href="#" style="">Support</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-[#ababab] hover:text-[#81ecff] cursor-pointer" data-icon="notifications" style="">notifications</span>
+<span class="material-symbols-outlined text-[#ababab] hover:text-[#81ecff] cursor-pointer" data-icon="settings" style="">settings</span>
+</div>
+<button class="bg-gradient-to-r from-[#94aaff] to-[#cb7bff] text-on-primary px-6 py-2 rounded-lg font-bold hover:scale-105 transition-transform duration-300" style="">Scan Now</button>
+<img alt="User Profile" class="w-10 h-10 rounded-full border border-outline-variant/30" data-alt="close-up portrait of a digital forensic analyst profile avatar in a clean cinematic aesthetic with blue ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhGn_FynBVN0khelbP0GCTOLIyLAxmeRHst4_Lct4fMTzbF9JXI8ewTUdtvF0D6nC42lV_WkGjjylrKXXzBPC6wLbyyE3Y34ADKQv6JRAr69K7QvxyeVz0LTYOHfabXnErUHIUgM7-hGl7gYbiowXDLy7grdHjbc5djoE295WFo5dMhoO7SbLZXjrNPxlpUTvfKbapF8_muTuuwNe10NrJhQaWO6eGTUW-8QSPwZ_Knc2a8IiN-Bn5DD7iqOVhQwYorqv3_UGdk_w" style="">
+</div>
+</nav>
+<!-- Hero Section / Background Elements -->
+<main class="relative min-h-screen flex flex-col items-center justify-center pt-24 px-6">
+<div class="absolute inset-0 grid-pattern pointer-events-none"></div>
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-dim/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] pointer-events-none"></div>
+<!-- Foreground Content -->
+<div class="z-10 text-center max-w-4xl w-full">
+<div class="inline-block px-3 py-1 mb-6 rounded-full border border-outline-variant/20 bg-surface-container-low/50 backdrop-blur-md">
+<span class="text-[10px] uppercase tracking-[0.2em] text-tertiary headline-font font-bold" style="">Neural Verification Engine v4.2</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-bold headline-font tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-[#ababab]" style="">
+                Unmask the <span class="text-primary italic" style="">Synthetic</span>
+</h1>
+<p class="text-on-surface-variant max-w-2xl mx-auto mb-12 Inter text-lg leading-relaxed" style="">
+                Forensic-grade image analysis to detect AI generation, manipulation, and digital tampering with clinical precision.
+            </p>
+<!-- Upload Area -->
+<div class="relative group max-w-xl mx-auto">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative flex flex-col items-center justify-center p-12 border-2 border-dashed border-outline-variant/30 rounded-xl bg-surface-container-low/40 backdrop-blur-xl hover:border-primary-dim/50 transition-all cursor-pointer">
+<!-- State: Empty -->
+<div class="flex flex-col items-center" id="upload-empty-state">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-6 border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="cloud_upload" style="">cloud_upload</span>
+</div>
+<h3 class="text-xl font-medium mb-2 headline-font" style="">Drag &amp; drop forensic data</h3>
+<p class="text-on-surface-variant text-sm mb-6" style="">Accepts JPG, PNG, or TIFF (Max 25MB)</p>
+<button class="px-6 py-2 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded-lg border border-outline-variant/40 transition-all text-sm font-medium" style="">Browse Files</button>
+</div>
+<!-- State: Selected (Hidden by default) -->
+<div class="hidden flex flex-col items-center w-full" id="upload-preview-state">
+<div class="relative w-full aspect-video rounded-lg overflow-hidden border border-outline-variant/30 mb-6 bg-surface-container-lowest">
+<img alt="Forensic Preview" class="w-full h-full object-cover" data-alt="High-resolution digital photograph of a landscape or urban scene showing clear pixel-level detail for forensic verification" id="preview-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKcVNJGbIiXpGPdCQNdXqEPCrCZqfya-St2EPo39a13Q06pYl-RwOxEUtcdSQaLUiA4VLVaTHlMj1eZfET8wjkwEvRrLxULu89waiGWB7QsKeuicXiEGnpzEmzWeZWq5sX17n2uC0pUQ176hKh-yG8JFLhCQtYVNwT3IqNW1NzlpmJ6CmB6EB4VAIU2-WLv5L20xK7SlrBUQcCNwVCo0Ac-TEs6mG_pU2cdaRlTFRPa2vBlXZjfZarPiKZcl3_FHfAY3R4P35XZ6A" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<button class="absolute top-4 right-4 p-2 bg-black/60 hover:bg-error/80 backdrop-blur-md rounded-full transition-all group/btn" id="remove-image" style="">
+<span class="material-symbols-outlined text-white text-lg" data-icon="close" style="">close</span>
+</button>
+</div>
+<div class="flex items-center gap-3 mb-8 w-full justify-start px-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="check_circle" style="">check_circle</span>
+<div class="text-left">
+<p class="text-sm font-medium headline-font" id="filename-text" style="">forensic_analysis_01.jpg</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest" style="">File Ready for processing</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-10">
+<button class="group relative px-12 py-4 rounded-xl font-bold headline-font text-lg transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:grayscale overflow-hidden" disabled="" id="analyze-button" style="">
+<span class="absolute inset-0 bg-gradient-to-r from-primary to-secondary"></span>
+<span class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+<span class="relative flex items-center gap-3 text-on-primary" style="">
+<span class="material-symbols-outlined" data-icon="biotech" style="">biotech</span>
+                        Analyze Image
+                    </span>
+<!-- Shadow Glow -->
+<div class="absolute -inset-4 bg-primary-dim/20 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+</button>
+</div>
+</div>
+<!-- Tech Stats / Bento Hint -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-32 w-full max-w-7xl mb-24">
+<div class="p-8 rounded-2xl bg-surface-container-low/40 backdrop-blur-md border border-outline-variant/10 hover:border-primary/20 transition-all">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="memory" style="">memory</span>
+<h4 class="font-bold headline-font tracking-tight uppercase text-xs" style="">Neural Engine</h4>
+</div>
+<p class="text-2xl font-bold headline-font mb-2" style="">99.8% Recall</p>
+<p class="text-sm text-on-surface-variant" style="">Validated against adversarial synthesis models including Midjourney v6 and DALL-E 3.</p>
+</div>
+<div class="p-8 rounded-2xl bg-surface-container-low/40 backdrop-blur-md border border-outline-variant/10 hover:border-primary/20 transition-all">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="query_stats" style="">query_stats</span>
+<h4 class="font-bold headline-font tracking-tight uppercase text-xs" style="">Detection Depth</h4>
+</div>
+<p class="text-2xl font-bold headline-font mb-2" style="">Metadata Scan</p>
+<p class="text-sm text-on-surface-variant" style="">Complete reconstruction of camera EXIF data and sensor fingerprinting.</p>
+</div>
+<div class="p-8 rounded-2xl bg-surface-container-low/40 backdrop-blur-md border border-outline-variant/10 hover:border-primary/20 transition-all">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="encrypted" style="">encrypted</span>
+<h4 class="font-bold headline-font tracking-tight uppercase text-xs" style="">Privacy Protocol</h4>
+</div>
+<p class="text-2xl font-bold headline-font mb-2" style="">E2E Forensic</p>
+<p class="text-sm text-on-surface-variant" style="">Local-first analysis. Images are purged immediately after forensic report generation.</p>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-[#000000] border-t border-[#484848]/15">
+<div class="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center px-10 py-12 gap-8">
+<div class="flex flex-col gap-2">
+<span class="text-lg font-bold headline-font text-[#FFFFFF]" style=""><span style="color: rgb(68, 68, 68); font-family: Inter, sans-serif; font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase;">TrUSnap</span></span>
+<p class="Inter label-sm tracking-tight text-[#ababab] text-xs" style="">© 2026 TruSnap. Forensic Grade Image Analysis.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-[#484848] hover:text-[#81ecff] transition-all text-xs uppercase tracking-widest Inter" href="#" style="">Privacy Protocol</a>
+<a class="text-[#484848] hover:text-[#81ecff] transition-all text-xs uppercase tracking-widest Inter" href="#" style="">Terms of Service</a>
+<a class="text-[#484848] hover:text-[#81ecff] transition-all text-xs uppercase tracking-widest Inter" href="#" style="">API Access</a>
+</div>
+</div>
+</footer>
+<!-- Simulated Functionality (Purely for Visual Demonstration since no real React/JS allowed for logic) -->
+<script>
+        // Note: As per instructions, NO JS logic or animations should be added.
+        // This script block is only to show how we would typically structure the interactivity.
+        // For the purpose of the UI generation, we've styled the 'disabled' and 'hover' states using Tailwind.
+    </script>
+</body></html>

@@ -1,0 +1,13 @@
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\dto\FinalResponse.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\model\DetectionResult.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\exception\GlobalExceptionHandler.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\dto\MLResponse.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\exception\MLServiceException.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\service\DetectionService.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\repository\DetectionResultRepository.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\client\MLServiceClient.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\config\WebClientConfig.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\DeepTraceAiApplication.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\dto\ErrorResponse.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\exception\InvalidFileException.java
+C:\Users\TANISHA\Desktop\trusnap\backend\src\main\java\com\deeptrace\controller\DetectionController.java

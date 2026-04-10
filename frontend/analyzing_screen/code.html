@@ -1,0 +1,222 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>DeepTrace AI | Analyzing Source</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#809bff",
+                    "primary-fixed-dim": "#6c8cff",
+                    "surface-tint": "#94aaff",
+                    "on-background": "#ffffff",
+                    "secondary-fixed-dim": "#e2b1ff",
+                    "error": "#ff6e84",
+                    "primary-dim": "#3367ff",
+                    "tertiary-dim": "#00d4ec",
+                    "on-secondary-fixed": "#540081",
+                    "outline": "#757575",
+                    "on-error": "#490013",
+                    "error-container": "#a70138",
+                    "secondary": "#cb7bff",
+                    "tertiary-fixed-dim": "#00d4ec",
+                    "inverse-surface": "#f9f9f9",
+                    "inverse-primary": "#004eea",
+                    "surface-container-low": "#131313",
+                    "inverse-on-surface": "#555555",
+                    "on-secondary-fixed-variant": "#7e00be",
+                    "secondary-dim": "#ae25ff",
+                    "on-secondary-container": "#fff5fe",
+                    "on-primary": "#00257b",
+                    "surface-container-high": "#1f1f1f",
+                    "surface-variant": "#262626",
+                    "tertiary-fixed": "#00e3fd",
+                    "on-tertiary-fixed-variant": "#005762",
+                    "on-tertiary": "#005762",
+                    "on-surface-variant": "#ababab",
+                    "on-surface": "#ffffff",
+                    "on-tertiary-container": "#004d57",
+                    "surface-dim": "#0e0e0e",
+                    "primary-fixed": "#809bff",
+                    "outline-variant": "#484848",
+                    "on-primary-fixed-variant": "#002376",
+                    "surface-bright": "#2c2c2c",
+                    "surface-container": "#191919",
+                    "on-primary-fixed": "#000000",
+                    "surface-container-lowest": "#000000",
+                    "on-tertiary-fixed": "#003840",
+                    "on-error-container": "#ffb2b9",
+                    "error-dim": "#d73357",
+                    "background": "#0e0e0e",
+                    "surface": "#0e0e0e",
+                    "tertiary-container": "#00e3fd",
+                    "secondary-container": "#9200dc",
+                    "on-secondary": "#360055",
+                    "secondary-fixed": "#eac4ff",
+                    "on-primary-container": "#001b61",
+                    "surface-container-highest": "#262626",
+                    "tertiary": "#81ecff",
+                    "primary": "#94aaff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; filter: blur(20px); }
+            50% { opacity: 1; filter: blur(35px); }
+        }
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 12s linear infinite;
+        }
+        .glow-pulse {
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+        .scanline-effect {
+            background: linear-gradient(to bottom, transparent 0%, rgba(148, 170, 255, 0.05) 50%, transparent 100%);
+            animation: scanline 4s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest font-body text-on-surface selection:bg-primary/30 h-screen flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-10 py-4 bg-[#0e0e0e]/40 backdrop-blur-xl shadow-[0px_10px_30px_rgba(51,103,255,0.08)]">
+<div class="text-2xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#94aaff] to-[#cb7bff] font-headline" style="">TruSnap</div>
+<nav class="hidden md:flex items-center space-x-10">
+<a class="font-label text-sm uppercase tracking-widest text-[#ababab] hover:text-[#81ecff] transition-colors duration-400" href="#" style="">Dashboard</a>
+<a class="font-label text-sm uppercase tracking-widest text-[#ababab] hover:text-[#81ecff] transition-colors duration-400" href="#" style="">History</a>
+<a class="font-label text-sm uppercase tracking-widest text-[#ababab] hover:text-[#81ecff] transition-colors duration-400" href="#" style="">Methodology</a>
+<a class="font-label text-sm uppercase tracking-widest text-[#ababab] hover:text-[#81ecff] transition-colors duration-400" href="#" style="">Support</a>
+</nav>
+<div class="flex items-center space-x-6">
+<div class="hidden sm:flex space-x-4 text-[#ababab]">
+<span class="material-symbols-outlined cursor-pointer hover:text-[#81ecff] transition-all" style="">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-[#81ecff] transition-all" style="">settings</span>
+</div>
+<button class="px-6 py-2 bg-gradient-to-br from-primary to-secondary rounded-lg font-label text-xs uppercase tracking-widest text-on-primary font-bold shadow-[0_0_15px_rgba(148,170,255,0.3)] hover:scale-105 transition-transform duration-300" style="">
+                Scan Now
+            </button>
+</div>
+</header>
+<!-- Main Loading Canvas -->
+<main class="relative flex-grow flex items-center justify-center px-6">
+<!-- Background Ambient Textures -->
+<div class="absolute inset-0 pointer-events-none">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-dim opacity-[0.03] rounded-full blur-[120px]"></div>
+<div class="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-secondary-dim opacity-[0.02] rounded-full blur-[100px]"></div>
+<div class="absolute inset-0 scanline-effect"></div>
+</div>
+<!-- Central Loading Component -->
+<div class="relative z-10 flex flex-col items-center">
+<!-- Large Forensic Ring -->
+<div class="relative w-64 h-64 md:w-80 md:h-80 flex items-center justify-center">
+<!-- Outer Decorative Rings -->
+<div class="absolute inset-0 border-[1px] border-outline-variant/20 rounded-full"></div>
+<div class="absolute inset-4 border-[1px] border-primary/10 rounded-full animate-spin-slow"></div>
+<!-- Main Glow Effect -->
+<div class="absolute inset-12 bg-primary/10 rounded-full glow-pulse"></div>
+<!-- Spinning Segmented Ring -->
+<svg class="w-full h-full animate-spin-slow" viewBox="0 0 100 100">
+<circle class="text-outline-variant/30" cx="50" cy="50" fill="none" r="46" stroke="currentColor" stroke-width="0.5"></circle>
+<circle class="text-primary" cx="50" cy="50" fill="none" r="46" stroke="currentColor" stroke-dasharray="70 180" stroke-linecap="round" stroke-width="2"></circle>
+<circle class="text-secondary/40" cx="50" cy="50" fill="none" r="40" stroke="currentColor" stroke-dasharray="2 15" stroke-linecap="round" stroke-width="1"></circle>
+</svg>
+<!-- Center Core -->
+<div class="absolute flex flex-col items-center">
+<span class="material-symbols-outlined text-5xl text-primary drop-shadow-[0_0_10px_rgba(148,170,255,0.8)]" style="font-variation-settings: &quot;FILL&quot; 1;">
+                        radar
+                    </span>
+<div class="mt-2 font-headline text-xs font-bold tracking-[0.3em] text-primary/60 uppercase" style="">Active Scan</div>
+</div>
+</div>
+<!-- Dynamic Status Area -->
+<div class="mt-12 text-center max-w-md">
+<div class="inline-flex items-center space-x-3 px-4 py-1.5 bg-surface-container-high rounded-full border border-outline-variant/10 mb-6">
+<div class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#81ecff]"></div>
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant" style="">Neural Core Online</span>
+</div>
+<div class="h-12 flex flex-col justify-center overflow-hidden">
+<p class="font-headline text-2xl md:text-3xl font-light text-on-surface tracking-tight leading-tight" style="">
+                        Analyzing visual patterns...
+                    </p>
+</div>
+<div class="mt-8 grid grid-cols-3 gap-8 w-full max-w-sm mx-auto">
+<div class="flex flex-col">
+<span class="font-label text-[9px] uppercase tracking-widest text-[#484848] mb-1" style="">Authenticity</span>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3 shadow-[0_0_8px_rgba(148,170,255,0.4)]"></div>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label text-[9px] uppercase tracking-widest text-[#484848] mb-1" style="">Artifacts</span>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1/2 shadow-[0_0_8px_rgba(203,123,255,0.4)]"></div>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label text-[9px] uppercase tracking-widest text-[#484848] mb-1" style="">Signatures</span>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-3/4 shadow-[0_0_8px_rgba(129,236,255,0.4)]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Background Context Decorators -->
+<div class="absolute bottom-32 left-10 hidden xl:block">
+<div class="p-4 bg-surface-container-low/40 backdrop-blur-md rounded-lg border border-outline-variant/10">
+<div class="flex items-center space-x-3 mb-3">
+<div class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></div>
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest" style="">Signal Anomalies</span>
+</div>
+<div class="space-y-1">
+<div class="w-32 h-0.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-full h-full bg-error/40"></div>
+</div>
+<div class="w-24 h-0.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-error/20"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-[#000000] border-t border-[#484848]/15 shrink-0">
+<div class="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center px-10 py-8">
+<div class="text-lg font-bold text-[#1f1f1f] mb-4 md:mb-0" style=""><span style="color: rgb(68, 68, 68); font-family: Inter, sans-serif; font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase;">TrUSnap</span></div>
+<p class="font-label text-sm tracking-tight text-[#ababab] text-center md:text-left mb-6 md:mb-0" style="">
+                © 2026 TruSnap. Forensic Grade Image Analysis.
+            </p>
+<div class="flex space-x-8">
+<a class="font-label text-sm tracking-tight text-[#484848] hover:text-[#81ecff] transition-all" href="#" style="">Privacy Protocol</a>
+<a class="font-label text-sm tracking-tight text-[#484848] hover:text-[#81ecff] transition-all" href="#" style="">Terms of Service</a>
+<a class="font-label text-sm tracking-tight text-[#484848] hover:text-[#81ecff] transition-all" href="#" style="">API Access</a>
+</div>
+</div>
+</footer>
+</body></html>
